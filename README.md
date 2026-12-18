@@ -41,21 +41,9 @@ npx serve .
 
 ## Despliegue en VPS con Docker + Caddy
 
-El proyecto incluye un `Dockerfile` basado en `nginx:1.27-alpine` y un `docker-compose.yml` pensado para conectarse a la misma red Docker externa de tu contenedor de Caddy (sin exponer puertos en el host).
+El proyecto incluye un `Dockerfile` basado en `nginx:1.27-alpine` y un `docker-compose.yml` configurado para conectarse a la red externa `lab-caddy_default` (sin exponer puertos en el host).
 
-### 1. Verificar el nombre de la red Docker de Caddy en el VPS
-
-```bash
-docker network ls
-```
-
-Si tu red se llama distinto a `caddy_net` (por ejemplo `proxy` o `caddy`), podés pasarla con `CADDY_NETWORK` o crear un `.env` junto al `docker-compose.yml`:
-
-```bash
-echo "CADDY_NETWORK=nombre_de_tu_red" > .env
-```
-
-### 2. Levantar el contenedor en el VPS
+### 1. Levantar el contenedor en el VPS
 
 ```bash
 git clone <URL_DE_TU_REPO> isoka-site
@@ -63,13 +51,15 @@ cd isoka-site
 docker compose up -d --build
 ```
 
+*(Si en otro entorno la red de Caddy tiene otro nombre, podés definir `CADDY_NETWORK=otra_red` antes de levantar el contenedor).*
+
 Para actualizar después de un `git pull`:
 
 ```bash
 git pull && docker compose up -d --build
 ```
 
-### 3. Configurar `Caddyfile`
+### 2. Configurar `Caddyfile`
 
 Agregá este bloque en tu `Caddyfile` y recargá Caddy (`docker exec <contenedor_caddy> caddy reload --config /etc/caddy/Caddyfile`):
 

@@ -8,6 +8,6 @@ services:
 
 networks:
   caddy_network:
-    # Ajustá CADDY_NETWORK (en .env o entorno) al nombre real de la red externa que usa tu Caddy en el VPS.
-    name: ${CADDY_NETWORK:-caddy_net}
+    # Red externa de Caddy en el VPS (podés sobrescribirla con CADDY_NETWORK si cambia).
+    name: ${CADDY_NETWORK:-lab-caddy_default}
     external: true
