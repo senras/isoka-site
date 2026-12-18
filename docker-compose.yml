@@ -1,0 +1,13 @@
+services:
+  isoka-site:
+    build: .
+    container_name: isoka-site
+    restart: unless-stopped
+    networks:
+      - caddy_network
+
+networks:
+  caddy_network:
+    # Ajustá CADDY_NETWORK (en .env o entorno) al nombre real de la red externa que usa tu Caddy en el VPS.
+    name: ${CADDY_NETWORK:-caddy_net}
+    external: true
