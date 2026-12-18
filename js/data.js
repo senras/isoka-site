@@ -31,8 +31,8 @@
     {
       id: 'cna-site',
       code: 'LAB-01',
-      subdomain: 'cna-site.isoka.dev',
-      url: 'https://cna-site.isoka.dev',
+      subdomain: 'site-cna.isoka.dev',
+      url: 'https://site-cna.isoka.dev',
       repo: 'https://github.com/senras/cna-site',
       status: 'prototype',
       titleKey: 'projects.cnaSite.title',
