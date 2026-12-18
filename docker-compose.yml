@@ -9,5 +9,5 @@ services:
 networks:
   caddy_network:
     # Red externa de Caddy en el VPS (podés sobrescribirla con CADDY_NETWORK si cambia).
-    name: ${CADDY_NETWORK:-lab-caddy_default}
+    name: ${CADDY_NETWORK:-gestion-eventos-cna_default}
     external: true

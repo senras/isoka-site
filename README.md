@@ -41,7 +41,7 @@ npx serve .
 
 ## Despliegue en VPS con Docker + Caddy
 
-El proyecto incluye un `Dockerfile` basado en `nginx:1.27-alpine` y un `docker-compose.yml` configurado para conectarse a la red externa `lab-caddy_default` (sin exponer puertos en el host).
+El proyecto incluye un `Dockerfile` basado en `nginx:1.27-alpine` y un `docker-compose.yml` configurado para conectarse a la red externa `gestion-eventos-cna_default` (sin exponer puertos en el host).
 
 ### 1. Levantar el contenedor en el VPS
 
@@ -61,7 +61,7 @@ git pull && docker compose up -d --build
 
 ### 2. Configurar `Caddyfile`
 
-Agregá este bloque en tu `Caddyfile` y recargá Caddy (`docker exec <contenedor_caddy> caddy reload --config /etc/caddy/Caddyfile`):
+Agregá este bloque en tu `Caddyfile` y recargá Caddy (`docker exec gestion-eventos-cna-caddy-1 caddy reload --config /etc/caddy/Caddyfile`):
 
 ```caddyfile
 www.isoka.dev {
